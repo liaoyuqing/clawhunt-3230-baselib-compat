@@ -25,7 +25,7 @@ miniprogram/                 小程序源码（TypeScript + WXML + WXSS）
 tests/baselib.test.ts        vitest 用例（三版本 × 五能力矩阵、文案、版本比较、结论推导）
 scripts/build_mp.mjs         把 miniprogram/*.ts 编译到 build/miniprogram 并复制静态资源
 scripts/build_xlsx.py        生成 docs/baselib-compat-matrix.xlsx
-docs/baselib-compat-matrix.xlsx  交付用 Excel（6 个工作表）
+docs/baselib-compat-matrix.xlsx  交付用 Excel（7 个工作表）
 docs/screenshots/            开发者工具截图与 console 日志
 ```
 
@@ -33,7 +33,7 @@ docs/screenshots/            开发者工具截图与 console 日志
 
 ```bash
 npm install                # vitest + typescript
-npm test                   # vitest run，22 个用例
+npm test                   # vitest run，23 个用例
 npm run typecheck          # tsc --noEmit
 node scripts/build_mp.mjs  # 编译小程序到 build/miniprogram
 python scripts/build_xlsx.py   # 需要 openpyxl
