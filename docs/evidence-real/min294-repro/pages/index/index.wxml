@@ -1,0 +1,1 @@
+<view class="box"><text>{{note}}</text></view>

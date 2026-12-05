@@ -1,0 +1,1 @@
+Page({data:{ok:false,note:"init"},onLoad:function(){var sdk=(wx.getAppBaseInfo&&wx.getAppBaseInfo().SDKVersion)||wx.getSystemInfoSync().SDKVersion;this.setData({ok:true,note:"MIN PAGE OK "+sdk});console.log("MIN294",sdk);}});
