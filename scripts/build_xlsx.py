@@ -140,7 +140,7 @@ def build_version_sheet(wb):
     ws = wb.create_sheet("版本与设置依据")
     ws.append(["项目", "取值", "说明"])
     rows = [
-        ("工程声明的最低基础库", "2.9.4", "project.config.json 的 libVersion 字段，仓库内可见、可复现"),
+        ("工程声明的最低基础库", "2.9.4", "src/compat/baselib.ts 的 BASELIB_MIN 常量（miniprogram/compat/baselib.ts 同步副本），已被页面与测试引用；project.config.json 的 libVersion 仅用于逐版本切换实测"),
         ("最低版本设置依据", "成员端此前按 2.9.4 基线交付（v1 小程序线遗留）", "沿用 S3-MINI 既有基线，本单复核其是否仍成立"),
         ("判定出的能力下限", "2.21.2", "五项检查中阈值最高的一项为手机号快速验证 2.21.2，其余为 2.13.0 / 2.16.0 / 2.4.4 / 1.4.0"),
         ("结论建议", "上调至 2.21.2", "2.9.4 下 5 项中有 3 项需要降级：手机号快速验证、地图组件、分享"),
@@ -222,11 +222,11 @@ def build_method_sheet(wb):
     ws = wb.create_sheet("实测方法与边界")
     ws.append(["环节", "做法", "结论与边界"])
     rows = [
-        ("真实基础库切换", "改写 project.config.json 的 libVersion 后关闭并重开项目窗口，用 console 的 WeChatLib 行核对实际加载版本", "3.18.2 / 3.7.12 / 2.30.4 三个版本实测加载成功并截图；2.9.4 与 2.16.0 在本机开发者工具包源不可得，切过去会被回落到 3.18.2"),
+        ("真实基础库切换", "改写 project.config.json 的 libVersion 后关闭并重开项目窗口，用 console 的 WeChatLib 行与 wx.getAppBaseInfo().SDKVersion 双向核对实际加载版本", "3.18.2 / 2.23.4 / 2.21.2 / 2.16.0 四个版本真实加载成功，判定结果写入 docs/evidence-real/runtime-<ver>.json；2.9.4 注入官方 wxvpkg 后 appservice 起不来（simulator launch failed），该档只能逻辑覆盖"),
         ("低版本判定取证", "页面入口参数 spec=~2.9.4 走同一 checkFeature 代码路径重算，不绕过判定", "这是工程内模拟开关，不是真的把开发者工具切到 2.9.4；页面「来源」字段如实显示 in-app-override"),
-        ("单元测试", "vitest 跑 tests/baselib.test.ts，覆盖三版本 × 五项 15 格矩阵与降级文案", "22 个用例全通过，见 README 命令与 REVIEW.md 输出"),
+        ("单元测试", "vitest 跑 tests/baselib.test.ts，覆盖三版本 × 五项 15 格矩阵与降级文案", "23 个用例全通过（npx vitest run，Tests 23 passed），见 README 命令与 REVIEW.md 输出"),
         ("真机", "需要真机 + 正式 appid + 手机号授权额度", "未执行；Excel 与正文均单列「真机待执行」，未把模拟结果写成真机结果"),
-        ("console 检查", "get_simulator_console 抓 error 级输出", "3.18.2 与 2.9.4 覆盖态下 error 级日志为空"),
+        ("console 检查", "get_simulator_console 抓 error 级输出；automation_evaluate 读回页面 data 核对判定结果", "3.18.2 / 2.23.4 / 2.21.2 / 2.16.0 四档 error 级日志为空，且 pageData 的 realSdk 与生效版本一致"),
     ]
     for row in rows:
         ws.append(list(row))
@@ -280,6 +280,7 @@ def build_screenshot_sheet(wb):
         ("09-index-real-lib-3.7.12.png", "真实基础库切到 3.7.12 后加载成功", "3.7.12", "开发者工具真实基础库", "441x951"),
         ("10-index-real-lib-2.30.4.png", "真实基础库切到 2.30.4 后加载成功", "2.30.4", "开发者工具真实基础库", "441x951"),
         ("11-matrix-real-lib-2.30.4.png", "2.30.4 真实基础库下的矩阵页", "2.30.4", "开发者工具真实基础库", "441x951"),
+        ("12-index-real-lib-2.23.4.jpg", "真实基础库 2.23.4（DevTools 官方列表下限）加载成功，五项全通过", "2.23.4", "开发者工具真实基础库", "440x951"),
         ("console-3.18.2.log", "console 日志，含 WeChatLib 3.18.2 与判定结果", "3.18.2", "get_simulator_console", "-"),
         ("console-override-2.9.4.log", "模拟 2.9.4 下的判定日志", "2.9.4", "get_simulator_console", "-"),
     ]

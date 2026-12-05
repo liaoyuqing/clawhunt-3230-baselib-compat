@@ -1,0 +1,16 @@
+{
+  "version": "2.9.4",
+  "attempt": "inject official wxvpkg into DevTools WeappVendor + register in cfg.json",
+  "wxvpkg": {
+    "url": "https://res.servicewechat.com/weapp/public/commlib/332.wxapkg",
+    "bytes": 8178095,
+    "md5Signature": "HCVmzx92Gj0WyTdFF+/lBQNt4z45jnaxUuCfHiW5RtFwZr67ZVxnef2MR+ItOmZpxOUTvyNKgBPbN58kWkRpaIuu3u35BKHerJnMFF+Y6TntvApJ8oUOQ6YWH6LeX9TYNcfs8SPe4/omAAwRGAGMffXA5Igr0M2iYbA6jSAx1Pw="
+  },
+  "devtoolsLog": {
+    "makeSureVendorDownloaded": "[vendor-timeline] makeSureVendorDownloaded start version=2.9.4 / vendor already exists locally: version=2.9.4 / makeSureVendorDownloaded success version=2.9.4",
+    "appserviceFailure": "[appservice] simulator launch failed Error: simulator launch failed"
+  },
+  "console": "(empty — appservice never started)",
+  "automationEvaluate": "timeout waiting for automator response",
+  "conclusion": "本机 DevTools（2.02.2608080）官方基础库列表下限为 2.23.4（48 个版本），2.9.4 注入后 appservice 无法启动，故 2.9.4 一档为逻辑覆盖，非真实运行时覆盖。"
+}

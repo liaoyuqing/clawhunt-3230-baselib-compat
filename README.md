@@ -78,7 +78,21 @@ python scripts/build_xlsx.py   # 需要 openpyxl
 - `pages/index/index?sdk=2.9.4`：写法直观，但命令行包装层对 `&` 敏感时会被截断，仅适合在模拟器地址栏手动输入。
 - `pages/index/index?spec=~2.9.4`、`pages/feature/feature?spec=phone-number~2.9.4`：单参数写法，用 `~` 分隔能力与版本，供 `simulator_open_page --query` 使用。
 
-这是**工程内可控开关，不是真的把开发者工具切到该基础库**。页面「来源」字段会显示 `in-app-override`，并在说明文案里写清这一点。真实基础库切换靠 `project.config.json` 的 `libVersion`，本机实测可切换到 `3.18.2` / `3.7.12` / `2.30.4`；`2.9.4` 与 `2.16.0` 的运行时包在本机工具包源不可得，配置过去会被回落到 `3.18.2`（console 的 `WeChatLib` 行会如实显示回落结果）。
+这是**工程内可控开关，不是真的把开发者工具切到该基础库**。页面「来源」字段会显示 `in-app-override`，并在说明文案里写清这一点。
+
+真实基础库切换靠 `project.config.json` 的 `libVersion`（改完必须关闭项目窗口再重开，仅 refresh 不重载运行时）。本机实测**真实运行时已完成 4 个版本**的 5 项检查：
+
+| 真实基础库 | 加载情况 | 判定结果 | 证据 |
+| --- | --- | --- | --- |
+| `3.18.2` | 成功（DevTools 内置） | 0 项降级 | `console-3.18.2.log`、`01-index-default-real-3.18.2.png` |
+| `2.23.4` | 成功（DevTools 官方列表下限） | 0 项降级 | `docs/evidence-real/runtime-2.23.4.json`、`12-index-real-lib-2.23.4.jpg` |
+| `2.21.2` | 成功（注入官方 `wxvpkg`） | 0 项降级 | `docs/evidence-real/runtime-2.21.2.json` |
+| `2.16.0` | 成功（注入官方 `wxvpkg`） | 1 项降级（手机号快速验证） | `docs/evidence-real/runtime-2.16.0.json` |
+| `2.9.4` | **失败**：appservice 起不来 | — | `docs/evidence-real/runtime-2.9.4.json` |
+
+`2.16.0` / `2.21.2` 的官方 `wxvpkg` 由 `https://servicewechat.com/wxa-dev-logic/getpublibdownloadurl?publibversion=<ver>` 取下载地址（2.16.0 → `commlib/519.wxapkg`，2.21.2 → `commlib/629.wxapkg`），放进 DevTools 的 `WeappVendor` 并登记进 `cfg.json` 后即可被当作真实基础库加载，`wx.getAppBaseInfo().SDKVersion` 与 console 的 `WeChatLib` 行都返回该版本。实测这两个版本 appservice 正常运行、页面 `data` 可由 `automation_evaluate` 读回（即真实运行时执行了 `checkAll`），但 WXML 渲染层在本机 DevTools 2.02 下白屏，故只用 JSON 数据作证据、不出截图。
+
+`2.9.4` 无法加载：本机 DevTools（2.02.2608080）官方基础库列表共 48 个版本，下限即 `2.23.4`；强行注入 `2.9.4` 的 `wxvpkg`（`commlib/332.wxapkg`）后 `makeSureVendorDownloaded` 报 success，但 appservice 启动失败（`simulator launch failed`），console 为空、`automation_evaluate` 超时。故 `2.9.4` 一档只能用「同一判定函数 + 工程内 sdk 开关 + vitest 15 格矩阵」覆盖。
 
 ## 七、降级提示的实现
 
@@ -93,7 +107,8 @@ python scripts/build_xlsx.py   # 需要 openpyxl
 ## 八、真机与未覆盖项
 
 - **真机未执行**：需要正式 appid、非个人主体认证、手机号快速验证额度与可用真机。Excel 单列「真机待执行」工作表，本文件不把模拟器结果写成真机结果。
-- **`2.9.4` / `2.16.0` 真实运行时未加载**：本机工具包源没有这两个版本的 `wxvpkg`，实测切过去会回落 `3.18.2`。这两个版本的 5 项判定由「同一纯函数 + 工程内 sdk 开关 + vitest 矩阵」覆盖，属于逻辑覆盖而非真实运行时覆盖。
+- **`2.9.4` 真实运行时未加载**：本机 DevTools 官方基础库下限是 `2.23.4`，注入官方 `2.9.4` 包后 appservice 起不来（见 §六 表）。这一档的 5 项判定由「同一纯函数 + 工程内 sdk 开关 + vitest 15 格矩阵」覆盖，属逻辑覆盖而非真实运行时覆盖；`2.16.0` / `2.21.2` / `2.23.4` / `3.18.2` 四档均为真实运行时实测。
+- **`2.16.0` / `2.21.2` 无页面截图**：这两版 appservice 正常、`automation_evaluate` 能读回页面 `data`（真实执行了 `checkAll`），但 WXML 渲染层在本机 DevTools 2.02 下白屏，故只落 JSON 数据证据（`docs/evidence-real/runtime-2.16.0.json`、`runtime-2.21.2.json`），不伪造截图。
 - **订阅消息与分享的真实授权框**：模拟器不弹真实微信授权/会话转发，只能验证代码路径与提示文案。
 - **地图瓦片**：模拟器网络与真机存在差异，瓦片加载只作为界面可用性观测，不作性能结论。
 
@@ -116,6 +131,7 @@ python scripts/build_xlsx.py   # 需要 openpyxl
 | `08-feature-share-degrade-2.9.4.png` | 分享降级卡片（半屏面板 → 右上角菜单） |
 | `09-index-real-lib-3.7.12.png` | 真实基础库 3.7.12 加载成功 |
 | `10-index-real-lib-2.30.4.png` | 真实基础库 2.30.4 加载成功 |
+| `12-index-real-lib-2.23.4.jpg` | 真实基础库 2.23.4（DevTools 官方下限）加载成功，五项全通过 |
 | `11-matrix-real-lib-2.30.4.png` | 2.30.4 下的矩阵页 |
 | `console-3.18.2.log` | console 全量日志（含 `WeChatLib: 3.18.2`） |
 | `console-override-2.9.4.log` | 模拟 2.9.4 下的判定日志 |

@@ -1,0 +1,64 @@
+{
+  "version": "2.16.0",
+  "projectConfigLibVersion": "2.16.0",
+  "console": "1:[\"[log]\",\"[baselib] launch sdk=2.16.0 results=5\"]\n2:[\"[log]\",\"[baselib] launch sdk=2.16.0 results=5\"]",
+  "pageData": {
+    "success": true,
+    "result": {
+      "result": {
+        "route": "pages/index/index",
+        "realSdk": "2.16.0",
+        "effectiveSdk": "2.16.0",
+        "source": "real",
+        "degradeCount": 1,
+        "results": [
+          {
+            "id": "phone-number",
+            "threshold": "2.21.2",
+            "status": "degrade"
+          },
+          {
+            "id": "map",
+            "threshold": "2.13.0",
+            "status": "pass"
+          },
+          {
+            "id": "subscribe-message",
+            "threshold": "2.4.4",
+            "status": "pass"
+          },
+          {
+            "id": "share",
+            "threshold": "2.16.0",
+            "status": "pass"
+          },
+          {
+            "id": "upload-file",
+            "threshold": "1.4.0",
+            "status": "pass"
+          }
+        ],
+        "versionSummary": [
+          {
+            "version": "2.9.4",
+            "degradeCount": 3
+          },
+          {
+            "version": "2.16.0",
+            "degradeCount": 1
+          },
+          {
+            "version": "3.18.2",
+            "degradeCount": 0
+          }
+        ]
+      }
+    }
+  },
+  "sdkVersion": {
+    "success": true,
+    "result": {
+      "result": "2.16.0"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "version": "2.21.2",
+  "source": "real",
+  "capturedBy": "wechatide CLI on dsh-5 (WeChat DevTools), project.config.json libVersion=2.21.2",
+  "console": "1:[\"[log]\",\"autoTestInfo..\",{}]\n2:[\"[log]\",\"[baselib] launch sdk=2.21.2 results=5\"]\n3:[\"[log]\",\"[baselib] launch sdk=2.21.2 results=5\"]\n4:[\"[log]\",\"[baselib] index realSdk=2.21.2 effective=2.21.2 source=real\"]\n--\n6:[\"[log]\",\"[baselib] index realSdk=2.21.2 effective=2.21.2 source=real\"]",
+  "pageData": {
+    "success": true,
+    "result": {
+      "result": {
+        "route": "pages/index/index",
+        "realSdk": "2.21.2",
+        "effectiveSdk": "2.21.2",
+        "source": "real",
+        "degradeCount": 0,
+        "recommended": "2.21.2",
+        "results": [
+          {
+            "id": "phone-number",
+            "threshold": "2.21.2",
+            "status": "pass"
+          },
+          {
+            "id": "map",
+            "threshold": "2.13.0",
+            "status": "pass"
+          },
+          {
+            "id": "subscribe-message",
+            "threshold": "2.4.4",
+            "status": "pass"
+          },
+          {
+            "id": "share",
+            "threshold": "2.16.0",
+            "status": "pass"
+          },
+          {
+            "id": "upload-file",
+            "threshold": "1.4.0",
+            "status": "pass"
+          }
+        ]
+      }
+    }
+  }
+}
