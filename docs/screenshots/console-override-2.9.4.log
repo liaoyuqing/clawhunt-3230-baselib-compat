@@ -1,0 +1,6 @@
+$ wechatide -c dsh-3 get_simulator_console --project <repo> --command "grep -n -i error"
+# 工程内 sdk 开关：pages/index/index?spec=~2.9.4（真实运行时仍是 3.18.2）
+# 返回：ok=true，grep -i error 命中为空
+4:["[log]","[baselib] launch sdk=3.18.2 results=5"]
+5:["[log]","[baselib] index realSdk=3.18.2 effective=2.9.4 source=in-app-override"]
+6:["[log]","[baselib] degrade=phone-number,map,share"]

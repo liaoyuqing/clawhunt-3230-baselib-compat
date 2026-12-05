@@ -1,0 +1,6 @@
+$ wechatide -c dsh-3 get_simulator_console --project <repo> --command "grep -n -i error"
+# 真实基础库 3.18.2（project.config.json libVersion=3.18.2，close/open_project_window 后加载）
+# 返回：ok=true，grep -i error 命中为空
+1:["[info]","[system]","WeChatLib: 3.18.2 (2026.11.30 20:55:02)"]
+4:["[log]","[baselib] launch sdk=3.18.2 results=5"]
+5:["[log]","[baselib] matrix cells=15 degradeCells=4 effect=3.18.2"]
