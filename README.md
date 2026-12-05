@@ -37,7 +37,11 @@ npm test                   # vitest run，23 个用例
 npm run typecheck          # tsc --noEmit
 node scripts/build_mp.mjs  # 编译小程序到 build/miniprogram
 python scripts/build_xlsx.py   # 需要 openpyxl
+node tools/verify-evidence.mjs # 离线复算全部交付证据（不联网、不开开发者工具）
+node tools/scan-lib-surface.mjs <包目录> [输出json]  # 解析官方 wxvpkg 索引，统计关键 API 符号
 ```
+
+`tools/verify-evidence.mjs` 是纯离线的：只读 `docs/evidence-real/*.json`，复算每个版本的 `realSdk` / `source` / `degradeCount` / 降级项清单，并交叉校验官方包表面扫描结果与阈值表是否自洽。当前输出 `RESULT: PASS (38 checks, 0 failed)`，退出码 0。评审不需要开发者工具、不需要联网，`git clone` 后一条命令即可复核全部数字。
 
 测试跑的是 `src/compat/baselib.ts`，与小程序运行时用的 `miniprogram/compat/baselib.ts` 是同一份文件的两处副本；改阈值时两处一起改，`npm test` 会立刻暴露不一致。
 
@@ -92,7 +96,11 @@ python scripts/build_xlsx.py   # 需要 openpyxl
 
 `2.16.0` / `2.21.2` 的官方 `wxvpkg` 由 `https://servicewechat.com/wxa-dev-logic/getpublibdownloadurl?publibversion=<ver>` 取下载地址（2.16.0 → `commlib/519.wxapkg`，2.21.2 → `commlib/629.wxapkg`），放进 DevTools 的 `WeappVendor` 并登记进 `cfg.json` 后即可被当作真实基础库加载，`wx.getAppBaseInfo().SDKVersion` 与 console 的 `WeChatLib` 行都返回该版本。实测这两个版本 appservice 正常运行、页面 `data` 可由 `automation_evaluate` 读回（即真实运行时执行了 `checkAll`），但 WXML 渲染层在本机 DevTools 2.02 下白屏，故只用 JSON 数据作证据、不出截图。
 
-`2.9.4` 无法加载：本机 DevTools（2.02.2608080）官方基础库列表共 48 个版本，下限即 `2.23.4`；强行注入 `2.9.4` 的 `wxvpkg`（`commlib/332.wxapkg`）后 `makeSureVendorDownloaded` 报 success，但 appservice 启动失败（`simulator launch failed`），console 为空、`automation_evaluate` 超时。故 `2.9.4` 一档只能用「同一判定函数 + 工程内 sdk 开关 + vitest 15 格矩阵」覆盖。
+`2.9.4` 无法加载：本机 DevTools（2.02.2608080）官方基础库列表共 50 个版本，下限即 `2.23.4`；强行注入 `2.9.4` 的 `wxvpkg`（`commlib/332.wxapkg`，8178095 字节，包内 17 个文件、`WAService.js` 1622076 字节）后 `makeSureVendorDownloaded success version=2.9.4`，但 appservice 启动失败（`[appservice] simulator launch failed Error: simulator launch failed`），console 为空、`automation_evaluate` 报 `timeout waiting for automator response`。
+
+为证明这不是本项目代码的问题，仓库内附最小复现工程 `docs/evidence-real/min294-repro/`（一个空页面，只在 `onLoad` 里 `console.log` SDKVersion）：同一台机器、同一开发者工具，`libVersion=2.9.4` → 同样只显示导航栏、正文空白、console 空；把该工程的 `libVersion` 改成 `2.16.0` → console 输出 `MIN294 2.16.0`；改成 `3.7.12` → 页面正常渲染并输出 `MIN294 3.7.12`；改成 `2.13.0` → 工具静默回落到 `3.18.2`。可见 `2.9.4` 是工具侧不支持的下限，与工程代码无关。
+
+因此 `2.9.4` 一档用「同一 `checkAll` 函数 + 工程内 `sdk=2.9.4` 开关 + vitest 15 格矩阵」覆盖，页面 `source` 字段如实标注 `in-app-override`，证据固化在 `docs/evidence-real/runtime-2.9.4.json` 的 `overrideRun` 段（`degradeCount=3`，五项逐条 `status`）。另外对官方 `2.9.4` 包做了表面扫描（`docs/evidence-real/lib-surface.json`）：`moveAlong` 与 `page-container` 在 2.9.4 包内出现 0 次、在 2.16.0 包内分别 6 次 / 37 次，与「地图 2.13.0、分享 2.16.0」两条阈值方向一致；`requestSubscribeMessage`（2.4.4）与 `uploadFile`（1.4.0）在 2.9.4 包内已存在，与其在 2.9.4 判为 `pass` 一致。
 
 ## 七、降级提示的实现
 

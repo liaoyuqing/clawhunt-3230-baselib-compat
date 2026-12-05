@@ -1,0 +1,113 @@
+{
+  "2.16.0": {
+    "version": "2.16.0",
+    "packageBytes": 16527421,
+    "fileCount": 21,
+    "waserviceBytes": 3620577,
+    "wawebviewBytes": 2108569,
+    "hits": {
+      "requestSubscribeMessage": {
+        "waservice": 28,
+        "wawebview": 3
+      },
+      "uploadFile": {
+        "waservice": 30,
+        "wawebview": 1
+      },
+      "getPhoneNumber": {
+        "waservice": 8,
+        "wawebview": 6
+      },
+      "moveAlong": {
+        "waservice": 6,
+        "wawebview": 1
+      },
+      "page-container": {
+        "waservice": 3,
+        "wawebview": 37
+      },
+      "getUserProfile": {
+        "waservice": 17,
+        "wawebview": 0
+      },
+      "chooseMedia": {
+        "waservice": 12,
+        "wawebview": 0
+      }
+    }
+  },
+  "2.21.2": {
+    "version": "2.21.2",
+    "packageBytes": 14921447,
+    "fileCount": 25,
+    "waserviceBytes": 2678925,
+    "wawebviewBytes": 2066387,
+    "hits": {
+      "requestSubscribeMessage": {
+        "waservice": 27,
+        "wawebview": 3
+      },
+      "uploadFile": {
+        "waservice": 29,
+        "wawebview": 1
+      },
+      "getPhoneNumber": {
+        "waservice": 10,
+        "wawebview": 8
+      },
+      "moveAlong": {
+        "waservice": 6,
+        "wawebview": 1
+      },
+      "page-container": {
+        "waservice": 3,
+        "wawebview": 39
+      },
+      "getUserProfile": {
+        "waservice": 23,
+        "wawebview": 0
+      },
+      "chooseMedia": {
+        "waservice": 14,
+        "wawebview": 1
+      }
+    }
+  },
+  "2.9.4": {
+    "version": "2.9.4",
+    "packageBytes": 8178095,
+    "fileCount": 17,
+    "waserviceBytes": 1619124,
+    "wawebviewBytes": 1543530,
+    "hits": {
+      "requestSubscribeMessage": {
+        "waservice": 27,
+        "wawebview": 3
+      },
+      "uploadFile": {
+        "waservice": 25,
+        "wawebview": 1
+      },
+      "getPhoneNumber": {
+        "waservice": 3,
+        "wawebview": 6
+      },
+      "moveAlong": {
+        "waservice": 0,
+        "wawebview": 0
+      },
+      "page-container": {
+        "waservice": 1,
+        "wawebview": 0
+      },
+      "getUserProfile": {
+        "waservice": 0,
+        "wawebview": 0
+      },
+      "chooseMedia": {
+        "waservice": 6,
+        "wawebview": 0
+      }
+    }
+  }
+}

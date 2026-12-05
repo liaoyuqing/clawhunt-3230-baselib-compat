@@ -12,5 +12,60 @@
   },
   "console": "(empty — appservice never started)",
   "automationEvaluate": "timeout waiting for automator response",
-  "conclusion": "本机 DevTools（2.02.2608080）官方基础库列表下限为 2.23.4（48 个版本），2.9.4 注入后 appservice 无法启动，故 2.9.4 一档为逻辑覆盖，非真实运行时覆盖。"
+  "conclusion": "本机 DevTools（2.02.2608080）官方基础库列表下限为 2.23.4（48 个版本），2.9.4 注入后 appservice 无法启动，故 2.9.4 一档为逻辑覆盖，非真实运行时覆盖。",
+  "projectConfigLibVersion": "2.9.4（无法启动，见 devtoolsLog）",
+  "overrideRun": {
+    "note": "真实基础库 2.9.4 无法在本机 DevTools 2.02.2608080 启动（见 devtoolsLog），故在真实运行时 3.18.2 的 appservice 内用工程内开关 sdk=2.9.4 执行同一 checkAll 路径；页面 source 字段如实标注 in-app-override",
+    "capturedAt": "2026-12-05T18:18:26.445Z",
+    "pageData": {
+      "route": "pages/index/index",
+      "realSdk": "3.18.2",
+      "effectiveSdk": "2.9.4",
+      "source": "in-app-override",
+      "sourceNote": "工程内模拟开关（sdk 参数），判定逻辑与真实环境一致，但不是开发者工具的真实基础库",
+      "overrideParam": "2.9.4",
+      "degradeCount": 3,
+      "results": [
+        {
+          "id": "phone-number",
+          "threshold": "2.21.2",
+          "status": "degrade"
+        },
+        {
+          "id": "map",
+          "threshold": "2.13.0",
+          "status": "degrade"
+        },
+        {
+          "id": "subscribe-message",
+          "threshold": "2.4.4",
+          "status": "pass"
+        },
+        {
+          "id": "share",
+          "threshold": "2.16.0",
+          "status": "degrade"
+        },
+        {
+          "id": "upload-file",
+          "threshold": "1.4.0",
+          "status": "pass"
+        }
+      ],
+      "versionSummary": [
+        {
+          "version": "2.9.4",
+          "degradeCount": 3
+        },
+        {
+          "version": "2.16.0",
+          "degradeCount": 1
+        },
+        {
+          "version": "3.18.2",
+          "degradeCount": 0
+        }
+      ]
+    }
+  }
 }
