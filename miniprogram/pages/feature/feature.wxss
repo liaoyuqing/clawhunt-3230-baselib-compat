@@ -1,0 +1,16 @@
+.head { padding: 40rpx 32rpx 32rpx; color: #fff; }
+.head.pass { background: linear-gradient(135deg, #147a4a 0%, #1f9c62 100%); }
+.head.degrade { background: linear-gradient(135deg, #8a2a12 0%, #c4471f 100%); }
+.head-label { font-size: 38rpx; font-weight: 700; }
+.head-sub { margin-top: 10rpx; font-size: 23rpx; opacity: 0.88; line-height: 1.6; }
+.warn-title { color: #b42318; }
+.ok-title { color: #147a4a; }
+.degrade-box {
+  background: #fff4ed; border-left: 8rpx solid #e8663d; border-radius: 10rpx;
+  padding: 22rpx 24rpx; font-size: 26rpx; line-height: 1.8; color: #8a2a12; margin: 12rpx 0 16rpx;
+}
+.kv { display: flex; justify-content: space-between; padding: 8rpx 0; font-size: 25rpx; }
+.kv .k { color: #6b778c; }
+.kv .v { font-weight: 600; max-width: 60%; text-align: right; }
+.primary-btn { background: #2a4a7f; color: #fff; font-size: 28rpx; border-radius: 12rpx; }
+.log { margin-top: 12rpx; font-size: 22rpx; color: #47556b; background: #f6f8fc; border-radius: 8rpx; padding: 10rpx 14rpx; }

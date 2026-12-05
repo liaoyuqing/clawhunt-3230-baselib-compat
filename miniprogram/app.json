@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/matrix/matrix",
+    "pages/feature/feature"
+  ],
+  "window": {
+    "navigationBarTitleText": "基础库兼容自检",
+    "navigationBarBackgroundColor": "#16233d",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f6fb"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,25 @@
+page {
+  background: #f4f6fb;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #1b2437;
+}
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  margin: 20rpx 24rpx;
+  box-shadow: 0 6rpx 18rpx rgba(22, 35, 61, 0.06);
+}
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+.muted {
+  color: #6b778c;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+.mono {
+  font-family: "SF Mono", Consolas, monospace;
+}

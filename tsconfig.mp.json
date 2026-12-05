@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2018",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "noImplicitAny": true,
+    "removeComments": false,
+    "sourceMap": false,
+    "outDir": "build/miniprogram",
+    "rootDir": "miniprogram",
+    "lib": [
+      "ES2018",
+      "DOM"
+    ],
+    "types": [],
+    "skipLibCheck": true
+  },
+  "include": [
+    "miniprogram/**/*.ts"
+  ]
+}

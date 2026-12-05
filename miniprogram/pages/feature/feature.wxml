@@ -1,0 +1,30 @@
+<view class="head {{status}}">
+  <view class="head-label">{{label}}</view>
+  <view class="head-sub">阈值 {{threshold}} · 当前判定 {{sdkVersion}} · {{status === 'pass' ? '可用' : '已降级'}}</view>
+</view>
+
+<view class="card" wx:if="{{status === 'degrade'}}">
+  <view class="card-title warn-title">降级提示（本页文案与 Excel「降级提示」页逐字一致）</view>
+  <view class="degrade-box">{{degradeText}}</view>
+  <view class="kv"><text class="k">降级路径</text><text class="v">{{fallback}}</text></view>
+  <view class="kv"><text class="k">升级建议</text><text class="v">{{advice}}</text></view>
+</view>
+
+<view class="card" wx:if="{{status === 'pass'}}">
+  <view class="card-title ok-title">该项在当前基础库可用</view>
+  <view class="muted">未触发降级提示条；点击下方按钮走真实能力入口。</view>
+</view>
+
+<view class="card">
+  <view class="card-title">运行时交叉验证</view>
+  <view class="kv"><text class="k">wx.canIUse({{canIUseKey}})</text><text class="v">{{canIUseResult}}</text></view>
+  <view class="kv"><text class="k">生效基础库来源</text><text class="v">{{source}}</text></view>
+  <view class="kv"><text class="k">阈值核对日期</text><text class="v">{{docDate}}</text></view>
+  <view class="muted">{{docRef}}</view>
+</view>
+
+<view class="card">
+  <view class="card-title">操作</view>
+  <button class="primary-btn" bindtap="runAction">{{status === 'pass' ? '进入正常流程' : '查看降级提示'}}</button>
+  <view wx:for="{{actionLog}}" wx:key="*this" class="log mono">{{item}}</view>
+</view>

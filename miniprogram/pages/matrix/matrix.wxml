@@ -1,0 +1,46 @@
+<view class="head">
+  <view class="head-title">3 × 5 版本兼容矩阵</view>
+  <view class="head-sub">行=五项关键能力，列=最低 / 中间 / 最新三个基础库；每格由同一判定函数实时计算</view>
+</view>
+
+<view class="card">
+  <view class="kv"><text class="k">本次判定基础库</text><text class="v mono">{{effectiveSdk}}</text></view>
+  <view class="kv"><text class="k">跨三版本降级格数</text><text class="v">{{degradeCells}} / 15</text></view>
+</view>
+
+<view class="card">
+  <view class="table">
+    <view class="tr th">
+      <view class="td td-name">能力 / 阈值</view>
+      <view class="td mono" wx:for="{{headers}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view class="tr" wx:for="{{rows}}" wx:key="id">
+      <view class="td td-name">
+        <view class="name">{{item.label}}</view>
+        <view class="thr mono">{{item.threshold}}</view>
+      </view>
+      <view class="td" wx:for="{{item.cells}}" wx:for-item="cell" wx:key="version">
+        <view class="badge {{cell.status}}">{{cell.status === 'pass' ? '通过' : '降级'}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="card-title">结论一 · 按工程声明的最低基础库 {{declaredMin}}</view>
+  <view class="conclusion">{{declaredConclusion}}</view>
+</view>
+
+<view class="card">
+  <view class="card-title">结论二 · 按本次生效基础库 {{effectiveSdk}}</view>
+  <view class="conclusion">{{conclusion}}</view>
+</view>
+
+<view class="card">
+  <view class="card-title">阈值来源</view>
+  <view wx:for="{{rows}}" wx:key="id" class="src-row">
+    <text class="src-name">{{item.label}}</text>
+    <text class="src-thr mono">{{item.threshold}}</text>
+  </view>
+  <view class="muted">逐条官方文档地址见 README 与 docs/baselib-compat-matrix.xlsx「阈值与来源」工作表。</view>
+</view>

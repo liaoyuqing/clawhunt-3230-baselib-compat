@@ -1,0 +1,53 @@
+<view class="hero">
+  <view class="hero-title">基础库兼容自检</view>
+  <view class="hero-sub">三项版本 × 五项关键能力，逐项判定并给出降级提示</view>
+</view>
+
+<view class="degrade-banner" wx:if="{{degradeCount > 0}}">
+  <view class="banner-title">当前基础库 {{effectiveSdk}} 有 {{degradeCount}} 项能力不可用</view>
+  <view class="banner-body">已按降级路径展示；建议升级微信至支持 {{recommended}} 以上版本后重试</view>
+</view>
+
+<view class="card">
+  <view class="card-title">本次判定所用的基础库</view>
+  <view class="kv"><text class="k">运行时真实版本</text><text class="v mono">{{realSdk}}</text></view>
+  <view class="kv"><text class="k">本次生效版本</text><text class="v mono">{{effectiveSdk}}</text></view>
+  <view class="kv"><text class="k">来源</text><text class="v">{{source}}</text></view>
+  <view class="muted">{{sourceNote}}</view>
+</view>
+
+<view class="card">
+  <view class="card-title">工程内模拟基础库</view>
+  <view class="muted">输入三段式版本号后跳转，页面用同一条判定代码路径重新计算。这是工程内开关，不是开发者工具的真实基础库。</view>
+  <view class="hint mono">示例：2.9.4 / 2.16.0 / 3.18.2</view>
+  <view class="override-row">
+    <input class="override-input mono" value="{{overrideParam}}" bindinput="onOverrideInput" />
+    <button class="override-btn" size="mini" bindtap="applyOverride">应用</button>
+  </view>
+  <view class="preset-row">
+    <text class="preset" data-sdk="{{minVersion}}" bindtap="presetMin">最低 {{minVersion}}</text>
+    <text class="preset" data-sdk="{{midVersion}}" bindtap="presetMid">中间 {{midVersion}}</text>
+    <text class="preset" data-sdk="{{latestVersion}}" bindtap="presetLatest">最新 {{latestVersion}}</text>
+  </view>
+</view>
+
+<view class="card">
+  <view class="card-title">五项能力判定</view>
+  <view class="muted">当前版本下需要降级的能力：{{degradeCount}} 项</view>
+  <view wx:for="{{results}}" wx:key="id" class="row" data-id="{{item.id}}" bindtap="goFeature">
+    <view class="row-main">
+      <view class="row-label">{{item.label}}</view>
+      <view class="row-threshold mono">阈值 {{item.threshold}} · 当前 {{item.sdkVersion}}</view>
+    </view>
+    <view class="badge {{item.status}}">{{item.status === 'pass' ? '通过' : '降级'}}</view>
+  </view>
+</view>
+
+<view class="card">
+  <view class="card-title">三版本降级计数</view>
+  <view wx:for="{{versionSummary}}" wx:key="version" class="kv">
+    <text class="k mono">{{item.version}}</text>
+    <text class="v">{{item.degradeCount}} 项降级</text>
+  </view>
+  <button class="primary-btn" bindtap="goMatrix">查看 3 × 5 对照矩阵</button>
+</view>
